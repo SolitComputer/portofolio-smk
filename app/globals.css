@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --color-heading: #10234d;
+  --color-body: #2c3b5c;
+  --color-primary: #103066;
+  --color-primary-end: #0e3572;
+  --color-accent: #0e478d;
+  --color-icon-box: #19407d;
+  --color-page: #fbfbfd;
+  --color-about: #fefefe;
+  --color-section: #fafafd;
+  --color-badge: #e2e8f6;
+  --color-chip: #eef1fa;
+  --color-arrow: #e7ebf7;
+  --color-edge: #e6ebf6;
+
+  --color-hero-box-from: #a0b4da;
+  --color-hero-box-to: #c5d2f1;
+  --color-hero-wave-top: #d5dcee;
+  --color-hero-wave-middle: #e7ebf7;
+  --color-hero-wave-bottom: #8ca3d0;
+
+  --color-timeline-icon: #f0f3fb;
+  --color-timeline-line: #a4b2d6;
+  --color-timeline-dot: #8fa6d7;
+
+  --color-contact: #122c5c;
+  --color-wave: #e2e7f5;
+  --color-wave-deep: #d9e0f1;
+  --color-footer: #f6f8fd;
+
+  --shadow-soft: 0 0.15rem 0.6rem -0.2rem rgb(16 48 102 / 0.1);
+  --shadow-lift: 0 0.5rem 1.2rem -0.5rem rgb(16 48 102 / 0.22);
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+  }
+
+  /* Desain acuan selebar 1024px. Di layar lebih lebar, semua ukuran rem ikut
+     membesar sampai lebar konten (64rem) mencapai 1200px. */
+  @media (width >= 64rem) {
+    html {
+      font-size: clamp(100%, 1.5625vw, 117.1875%);
+    }
+  }
+
+  body {
+    background: var(--color-page);
+    color: var(--color-body);
+    font-weight: 450;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Muncul fade-up murni dengan CSS: tanpa JavaScript konten tetap terlihat. */
+@utility reveal {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
